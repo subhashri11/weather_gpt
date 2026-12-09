@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline · Live Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="clear-day">
+<div class="sky" aria-hidden="true"></div>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="12" cy="13" r="6" fill="#ffd27a"/><path d="M10 25h14a5 5 0 0 0 0-10 7 7 0 0 0-13.6 1.8A4.2 4.2 0 0 0 10 25z" fill="#fff" opacity=".92"/></svg>
+      <span>Skyline</span>
+    </div>
+    <form class="search" id="searchForm" novalidate>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="cityInput" type="text" placeholder="Search a city, e.g. Chennai" autocomplete="off" aria-label="City name">
+      <button type="submit">Search</button>
+      <button type="button" id="locBtn" class="ghost" title="Use my location" aria-label="Use my location">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      </button>
+    </form>
+    <div class="clock"><strong id="localTime">--:--</strong><span id="localDate">Pick a city</span></div>
+  </header>
+
+  <div class="bar">
+    <div class="recent" id="recent" aria-label="Recent searches"></div>
+    <div class="unit" role="group" aria-label="Temperature unit">
+      <button id="unitC" class="on">°C</button><button id="unitF">°F</button>
+    </div>
+  </div>
+
+  <p id="msg" class="msg" role="status" hidden></p>
+  <div id="loader" class="loader" hidden><span></span><span></span><span></span></div>
+
+  <section id="content" hidden>
+    <div class="hero card">
+      <div>
+        <p class="place" id="place"></p>
+        <div class="temp"><span id="temp"></span><sup id="tempUnit">°C</sup></div>
+        <p class="cond" id="cond"></p>
+        <p class="sub">Feels like <b id="feels"></b> · High <b id="max"></b> · Low <b id="min"></b></p>
+      </div>
+      <div class="heroside">
+        <div id="bigIcon" class="bigicon"></div>
+        <div class="sun">
+          <div><small>Sunrise</small><b id="rise"></b></div>
+          <div><small>Sunset</small><b id="set"></b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="details"></div>
+
+    <h2>Next 5 days</h2>
+    <div class="forecast" id="forecast"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
